@@ -36,3 +36,32 @@ coverage/
 
 # npm cache
 npm-cache/
+
+# scratch / local notes
+d.txt
+found-paths.txt
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# local tooling & agent config
+.claude/
+.cursor/
+.aider*
+*.local
+
+# runtime uploads (API writes here)
+uploads/
+apps/api/uploads/
+
+# secrets
+*.pem
+*.key
+*.p12
+*.pfx
+
+# misc caches
+.cache/
+.temp/
+tmp/
