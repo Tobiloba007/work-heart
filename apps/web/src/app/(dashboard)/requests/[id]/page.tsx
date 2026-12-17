@@ -1,18 +1,18 @@
-import type { Metadata } from 'next';
+'use client';
+
 import { Suspense } from 'react';
+import { useParams } from 'next/navigation';
 import { ReviewRequestView } from '@/features/requests/components/review-request-view';
 
-export const metadata: Metadata = { title: 'Review request' };
-
-export default function ReviewRequestPage({ params }: { params: Promise<{ id: string }> }) {
+export default function ReviewRequestPage() {
   return (
     <Suspense fallback={<p className="text-sm text-muted">Loading request…</p>}>
-      <ReviewRequest params={params} />
+      <ReviewRequest />
     </Suspense>
   );
 }
 
-async function ReviewRequest({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return <ReviewRequestView id={id} />;
+function ReviewRequest() {
+  const params = useParams<{ id: string }>();
+  return <ReviewRequestView id={params.id} />;
 }
