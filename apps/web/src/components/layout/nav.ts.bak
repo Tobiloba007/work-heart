@@ -1,0 +1,69 @@
+import type { ComponentType } from 'react';
+import {
+  AssistantIcon,
+  CalendarIcon,
+  HomeIcon,
+  MegaphoneIcon,
+  ProfileIcon,
+  RequestsIcon,
+  TeamIcon,
+} from '@/components/ui/icons';
+import { HR_WAITING } from '@/features/hr/data';
+import { APPROVALS } from '@/features/overview/data';
+import type { DemoAccessRole } from '@/lib/demo-session';
+
+export type NavEntry = {
+  href: string;
+  label: string;
+  Icon: ComponentType<{ className?: string }>;
+  dot?: boolean;
+  badge?: number;
+  /** Sidebar-only entries are left out of the mobile tab bar. */
+  desktopOnly?: boolean;
+};
+
+/**
+ * PRD §5.2 owns the per-role item list. Line managers get Team where employees
+ * get Calendar. HR gets People and Notices. Level 3 finance starts on Payroll,
+ * with Payouts and Remittances alongside it.
+ */
+export function navFor(accessRole: DemoAccessRole): NavEntry[] {
+  const isLineManager = accessRole === 'line_manager';
+
+  if (accessRole === 'hr') {
+    return [
+      { href: '/overview', label: 'Home', Icon: HomeIcon },
+      { href: '/employees', label: 'People', Icon: TeamIcon },
+      { href: '/requests', label: 'Requests', Icon: RequestsIcon, dot: true, badge: HR_WAITING },
+      { href: '/notices', label: 'Notices', Icon: MegaphoneIcon },
+      { href: '/assistant', label: 'Assistant', Icon: AssistantIcon, desktopOnly: true },
+      { href: '/profile', label: 'Profile', Icon: ProfileIcon },
+    ];
+  }
+
+  if (accessRole === 'finance_officer') {
+    return [
+      { href: '/payroll', label: 'Payroll', Icon: CalendarIcon },
+      { href: '/payouts', label: 'Payouts', Icon: RequestsIcon, dot: true },
+      { href: '/remittances', label: 'Remittances', Icon: CalendarIcon, desktopOnly: true },
+      { href: '/assistant', label: 'Assistant', Icon: AssistantIcon },
+      { href: '/profile', label: 'Profile', Icon: ProfileIcon },
+    ];
+  }
+
+  return [
+    { href: '/overview', label: 'Home', Icon: HomeIcon },
+    isLineManager
+      ? { href: '/team', label: 'Team', Icon: TeamIcon }
+      : { href: '/calendar', label: 'Calendar', Icon: CalendarIcon },
+    {
+      href: '/requests',
+      label: 'Requests',
+      Icon: RequestsIcon,
+      dot: true,
+      badge: isLineManager ? APPROVALS.length : undefined,
+    },
+    { href: '/assistant', label: 'Assistant', Icon: AssistantIcon },
+    { href: '/profile', label: 'Profile', Icon: ProfileIcon },
+  ];
+}
